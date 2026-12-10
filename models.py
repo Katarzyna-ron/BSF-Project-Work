@@ -43,7 +43,8 @@ def g(x, tags):
         height_i=(APRILTAG_HEIGHT*FOCAL_LENGTH)/np.sqrt(distance_squared)
 
         angle_to_tag=np.arctan2(sy - py, sx - px)
-        centre_x = -FOCAL_LENGTH*np.tan(angle_to_tag-psi)
+            
+        centre_x = - FOCAL_LENGTH * np.tan(angle_to_tag - psi)
         
         measurements.extend([height_i, centre_x])
 
@@ -72,9 +73,9 @@ def G(x, tags):
         d_atan_dpx=-dy/(distance_squared)
         d_atan_dpy=dx/(distance_squared)
 
-        dcentre_x_dpx=-FOCAL_LENGTH * sec_squared * d_atan_dpx
-        dcentre_x_dpy=-FOCAL_LENGTH * sec_squared * d_atan_dpy
-        dcentre_x_dpsi=FOCAL_LENGTH * sec_squared
+        dcentre_x_dpx= - FOCAL_LENGTH * sec_squared * d_atan_dpx
+        dcentre_x_dpy= - FOCAL_LENGTH * sec_squared * d_atan_dpy
+        dcentre_x_dpsi=  FOCAL_LENGTH * sec_squared
 
         G_list.append([dheight_i_dpx, dheight_i_dpy, dheight_i_dpsi])
         G_list.append([dcentre_x_dpx, dcentre_x_dpy, dcentre_x_dpsi])

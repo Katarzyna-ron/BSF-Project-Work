@@ -42,11 +42,6 @@ print("Estimated pose:", estimated_pose)
 print("True pose:", df_pose.values[0])
 print("Error:", df_pose.values[0] - estimated_pose)
 
-
-true_pose = [df_pose['x_m'].values[0], df_pose['y_m'].values[0], df_pose['heading_rad'].values[0]]
-print("Model output at true pose:", g(true_pose, tags_used))
-print("Actual measurements (y_meas):", y_meas)
-
 # Task 6 ------------------
 
 df_start = pd.read_csv('data/task6/start_pose.csv')
