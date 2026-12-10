@@ -15,11 +15,11 @@ APRILTAG_HEIGHT = 0.11
 
 
 # Task 1: static IMU experiment (OAK-D Lite IMU)
-GYRO_BIAS = np.array([0.005872, -0.004988, -0.002054])  # rad/s
-GYRO_VARIANCE = np.array([2.84e-5, 7.83e-5, 2.64e-5])   # (rad/s)^2
+GYRO_BIAS = np.array([0.004241, -0.006082, -0.001890]) # rad/s 
+GYRO_VARIANCE = np.array([2.40e-05, 7.99e-05, 2.56e-05])  # (rad/s)^2 
 
 # Task 3: camera module calibration
-FOCAL_LENGTH = 1022.42     # px Andrei: 1017.2 K: 1022.42 
+FOCAL_LENGTH = 1005.51     # px Andrei: 1017.2 K: 1022.42 
 
 # Task 4: wheel encoder calibration
-TICK_GAIN = 4.426166e-04       # m/tick  Andrei: 4.4403e-4 
+TICK_GAIN = 4.412824e-04       # m/tick

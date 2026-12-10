@@ -4,3 +4,4 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 .vscode/
+project_part1.py

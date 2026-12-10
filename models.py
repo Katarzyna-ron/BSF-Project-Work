@@ -70,8 +70,8 @@ def G(x, tags):
         alpha=np.arctan2(dy, dx)-psi
         sec_squared=1/np.cos(alpha)**2
 
-        d_atan_dpx=-dy/(distance_squared)
-        d_atan_dpy=dx/(distance_squared)
+        d_atan_dpx=dy/(distance_squared)
+        d_atan_dpy=-dx/(distance_squared)
 
         dcentre_x_dpx= - FOCAL_LENGTH * sec_squared * d_atan_dpx
         dcentre_x_dpy= - FOCAL_LENGTH * sec_squared * d_atan_dpy
