@@ -13,6 +13,16 @@ df_det = pd.read_csv('data/task5/detections.csv')
 df_pose = pd.read_csv('data/task5/pose.csv')
 df_tags = pd.read_csv('data/tags/tag_landmarks.csv')
 
+# ------- task 5 a
+
+#print("Number of AprilTags detected per timestamp:")
+#print(df_det.groupby('stamp')['tag_id'].count())
+
+tag_counts = df_det.groupby('stamp')['tag_id'].count().unique()
+print("Unique number of tags detected per frame:", tag_counts)
+
+# ------- task 5 b
+
 y_meas = []
 tags_used = []
 for _, row in df_det.iterrows():
