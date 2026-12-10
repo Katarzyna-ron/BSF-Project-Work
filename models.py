@@ -53,7 +53,7 @@ def g(x, tags):
 def G(x, tags):
     """Jacobian of g with respect to x."""
     px, py, psi=x
-    G=[]
+    G_list=[]
 
     for tag in tags:
         sx, sy=tag['x'], tag['y']
@@ -72,11 +72,11 @@ def G(x, tags):
         d_atan_dpx=-dy/(distance_squared)
         d_atan_dpy=dx/(distance_squared)
 
-        dcentre_x_dpx=-FOCAL_LENGTH*sec_squared*(d_atan_dpx)
-        dcentre_x_dpy=-FOCAL_LENGTH*sec_squared*(d_atan_dpy)
-        dcentre_x_dpsi=FOCAL_LENGTH*sec_squared
+        dcentre_x_dpx=-FOCAL_LENGTH * sec_squared * d_atan_dpx
+        dcentre_x_dpy=-FOCAL_LENGTH * sec_squared * d_atan_dpy
+        dcentre_x_dpsi=FOCAL_LENGTH * sec_squared
 
-        G.append([dcentre_x_dpx, dcentre_x_dpy, dcentre_x_dpsi])
-        G.append([dheight_i_dpx, dheight_i_dpy, dheight_i_dpsi])
+        G_list.append([dheight_i_dpx, dheight_i_dpy, dheight_i_dpsi])
+        G_list.append([dcentre_x_dpx, dcentre_x_dpy, dcentre_x_dpsi])
 
-    return np.array(G)
+    return np.array(G_list)

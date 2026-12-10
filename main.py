@@ -3,6 +3,10 @@ import numpy as np
 from models import f, F, g, G
 from estimators import gauss_newton, dead_reckoning, ekf_predict, ekf_update
 
+IMAGE_WIDTH = 1280      # px
+IMAGE_HEIGHT = 720      # px
+
+
 # Task 5 -------------------
 
 df_det = pd.read_csv('data/task5/detections.csv')
@@ -13,7 +17,11 @@ y_meas = []
 tags_used = []
 for _, row in df_det.iterrows():
     tag_id = row['tag_id']
-    y_meas.extend([row['height'], row['centre_x']])
+
+    centre_x_centered = row['centre_x'] - (IMAGE_WIDTH / 2.0)
+
+    #y_meas.extend([row['height'], row['centre_x']])
+    y_meas.extend([row['height'], centre_x_centered])
 
     tag_row = df_tags[df_tags['tag_id'] == tag_id].iloc[0]
     tags_used.append({'x': tag_row['x_m'], 'y': tag_row['y_m']})
@@ -32,6 +40,12 @@ x0 = [df_pose['x_m'].values[0] + 0.1, df_pose['y_m'].values[0] + 0.1, df_pose['h
 estimated_pose = gauss_newton(y_meas, g, G, x0, R, tags_used)
 print("Estimated pose:", estimated_pose)
 print("True pose:", df_pose.values[0])
+print("Error:", df_pose.values[0] - estimated_pose)
+
+
+true_pose = [df_pose['x_m'].values[0], df_pose['y_m'].values[0], df_pose['heading_rad'].values[0]]
+print("Model output at true pose:", g(true_pose, tags_used))
+print("Actual measurements (y_meas):", y_meas)
 
 # Task 6 ------------------
 
